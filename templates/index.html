@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Network Simulator</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Campus Network Packet Simulator</h1>
+
+        <p class="subtitle">
+            Packet Switching, Routing and Delay Simulation
+        </p>
+
+        <div class="controls">
+
+            <label>Source Device</label>
+
+            <select id="source">
+
+                <option value="PC1">PC1</option>
+                <option value="PC2">PC2</option>
+                <option value="PC3">PC3</option>
+                <option value="PC4">PC4</option>
+
+            </select>
+
+
+            <label>Destination Device</label>
+
+            <select id="destination">
+
+                <option value="PC4">PC4</option>
+                <option value="PC3">PC3</option>
+                <option value="PC2">PC2</option>
+                <option value="PC1">PC1</option>
+
+            </select>
+
+            <button onclick="simulatePacket()">
+                Send Packet
+            </button>
+
+        </div>
+
+
+        <div class="network">
+
+    <!-- Network Connections -->
+<svg class="connections" viewBox="0 0 1000 450" preserveAspectRatio="none">
+
+    <!-- PC1 to SW1 -->
+    <line
+        id="edge-PC1-SW1"
+        data-from="PC1"
+        data-to="SW1"
+        x1="140"
+        y1="105"
+        x2="340"
+        y2="175">
+    </line>
+
+    <!-- PC2 to SW1 -->
+    <line
+        id="edge-PC2-SW1"
+        data-from="PC2"
+        data-to="SW1"
+        x1="140"
+        y1="275"
+        x2="340"
+        y2="175">
+    </line>
+
+    <!-- SW1 to R1 -->
+    <line
+        id="edge-SW1-R1"
+        data-from="SW1"
+        data-to="R1"
+        x1="340"
+        y1="175"
+        x2="510"
+        y2="175">
+    </line>
+
+    <!-- R1 to R2 -->
+    <line
+        id="edge-R1-R2"
+        data-from="R1"
+        data-to="R2"
+        x1="510"
+        y1="175"
+        x2="660"
+        y2="175">
+    </line>
+
+    <!-- R2 to SW2 -->
+    <line
+        id="edge-R2-SW2"
+        data-from="R2"
+        data-to="SW2"
+        x1="660"
+        y1="175"
+        x2="810"
+        y2="175">
+    </line>
+
+    <!-- SW2 to PC3 -->
+    <line
+        id="edge-SW2-PC3"
+        data-from="SW2"
+        data-to="PC3"
+        x1="810"
+        y1="175"
+        x2="910"
+        y2="105">
+    </line>
+
+    <!-- SW2 to PC4 -->
+    <line
+        id="edge-SW2-PC4"
+        data-from="SW2"
+        data-to="PC4"
+        x1="810"
+        y1="175"
+        x2="910"
+        y2="275">
+    </line>
+
+</svg>
+<div id="packet" class="packet">
+    ●
+</div>
+
+
+    <!-- Network Devices -->
+
+    <div class="node pc1">PC1</div>
+
+    <div class="node sw1">SW1</div>
+
+    <div class="node pc2">PC2</div>
+
+    <div class="node r1">R1</div>
+
+    <div class="node r2">R2</div>
+
+    <div class="node sw2">SW2</div>
+
+    <div class="node pc3">PC3</div>
+
+    <div class="node pc4">PC4</div>
+
+</div>
+<div class="packet-info">
+
+    <h2>Packet Information</h2>
+
+    <div class="info-grid">
+
+        <div>
+            <strong>Packet ID</strong>
+            <span id="packet-id">P001</span>
+        </div>
+
+        <div>
+            <strong>Source</strong>
+            <span id="packet-source">-</span>
+        </div>
+
+        <div>
+            <strong>Destination</strong>
+            <span id="packet-destination">-</span>
+        </div>
+
+        <div>
+            <strong>Packet Size</strong>
+            <span id="packet-size">1000 bytes</span>
+        </div>
+
+        <div>
+            <strong>Bandwidth</strong>
+            <span id="packet-bandwidth">1 Mbps</span>
+        </div>
+
+        <div>
+            <strong>Current Node</strong>
+            <span id="current-node">Waiting</span>
+        </div>
+
+        <div>
+            <strong>Current Hop</strong>
+            <span id="current-hop">0 / 0</span>
+        </div>
+
+        <div>
+            <strong>Packet Status</strong>
+            <span id="packet-status">Ready</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="live-status">
+
+    <h2>Live Simulation Status</h2>
+
+    <div id="status-log">
+        <div>● System ready</div>
+    </div>
+
+</div>
+
+        <div class="results">
+
+            <h2>Simulation Results</h2>
+
+            <p>
+                <strong>Routing Path:</strong>
+                <span id="path">-</span>
+            </p>
+
+            <p>
+                <strong>Number of Hops:</strong>
+                <span id="hops">-</span>
+            </p>
+
+            <p>
+                <strong>Transmission Delay:</strong>
+                <span id="transmission">-</span>
+            </p>
+
+            <p>
+                <strong>Propagation Delay:</strong>
+                <span id="propagation">-</span>
+            </p>
+
+            <p>
+                <strong>Processing Delay:</strong>
+                <span id="processing">-</span>
+            </p>
+
+            <p>
+                <strong>Total Delay:</strong>
+                <span id="total">-</span>
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span id="status">-</span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>

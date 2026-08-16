@@ -1,0 +1,300 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+}
+
+.controls {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+select,
+button {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    cursor: pointer;
+    background: #222;
+    color: white;
+}
+
+.network {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    background: white;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+}
+
+
+/* Network connection lines */
+
+.connections {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.connections line {
+    stroke: #555;
+    stroke-width: 3;
+}
+
+
+/* Network nodes */
+
+.node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+
+    width: 70px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e8eef5;
+
+    border: 2px solid #333;
+
+    font-weight: bold;
+
+    z-index: 2;
+}
+
+
+/* Device positions */
+
+.pc1 {
+    left: 14%;
+    top: 23.3%;
+}
+
+.sw1 {
+    left: 34%;
+    top: 38.9%;
+}
+
+.pc2 {
+    left: 14%;
+    top: 61.1%;
+}
+
+.r1 {
+    left: 51%;
+    top: 38.9%;
+}
+
+.r2 {
+    left: 66%;
+    top: 38.9%;
+}
+
+.sw2 {
+    left: 81%;
+    top: 38.9%;
+}
+
+.pc3 {
+    left: 91%;
+    top: 23.3%;
+}
+
+.pc4 {
+    left: 91%;
+    top: 61.1%;
+}
+
+.results {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+/* Selected route */
+
+.connections line.active-route {
+    stroke: #1976d2;
+    stroke-width: 6;
+    filter: drop-shadow(
+        0 0 5px rgba(25, 118, 210, 0.5)
+    );
+}
+
+
+/* Source device */
+
+.node.source-node {
+    background: #d4edda;
+    border-color: #28a745;
+    border-width: 4px;
+}
+
+
+/* Destination device */
+
+.node.destination-node {
+    background: #fff3cd;
+    border-color: #ff9800;
+    border-width: 4px;
+}
+
+
+/* Moving packet */
+
+.packet {
+
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    background: #e53935;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 10;
+
+    display: none;
+
+    box-shadow:
+        0 0 12px rgba(229, 57, 53, 0.8);
+
+    pointer-events: none;
+}
+
+
+/* Make packet visible during animation */
+
+.packet.visible {
+    display: block;
+}
+
+
+/* Smooth node highlighting */
+
+.node {
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+
+}
+
+
+/* Slightly enlarge selected devices */
+
+.node.source-node,
+.node.destination-node {
+
+    transform:
+        translate(-50%, -50%)
+        scale(1.08);
+
+}
+/* Packet Information */
+
+.packet-info,
+.live-status {
+    background: white;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.packet-info h2,
+.live-status h2 {
+    margin-top: 0;
+}
+
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+
+.info-grid div {
+    background: #f5f7fa;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+
+.info-grid strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    color: #555;
+}
+
+
+.info-grid span {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* Live status */
+
+#status-log {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+
+.status-item {
+    padding: 10px;
+    margin: 6px 0;
+    background: #f5f7fa;
+    border-radius: 6px;
+}
+
+
+.status-active {
+    font-weight: bold;
+}
+
+
+.status-success {
+    font-weight: bold;
+}
